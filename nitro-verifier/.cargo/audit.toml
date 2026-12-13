@@ -25,13 +25,16 @@ ignore = [
     # Ignored because it is only built with risc0-zkvm's prove feature, where it reads our own guest binaries,
     # and no risc0-zkvm release, including 5.0.0-rc.1, uses an object crate with the fixed ruzstd yet.
     "RUSTSEC-2026-0344",
-    # zip 2.4: extract() can follow symlinks and keep SUID/SGID bits when writing files to disk.
-    # Ignored because risc0-circuit-recursion only reads its own embedded archive in memory and never calls extract(),
-    # and no risc0 release, including 5.0.0-rc.1, allows zip 9.0.0 or newer yet.
+    # zip 2.4: extract() can follow symlinks and keep SUID/SGID bits, ZipStreamReader can use local-header names,
+    # and AES entries can skip their authentication check.
+    # Ignored because risc0-circuit-recursion only reads its own unencrypted embedded archive in memory, and risc0 3.1
+    # drops zip but would change the guest image ID that the committed proof and contracts rely on.
     "RUSTSEC-2026-0367",
     "RUSTSEC-2026-0368",
     "RUSTSEC-2026-0369",
     "RUSTSEC-2026-0429",
+    "RUSTSEC-2026-0545",
+    "RUSTSEC-2026-0548",
     # crypto-bigint 0.5: some constant-time operations have timing variability.
     # Ignored because we only verify signatures with public keys, and alloy-primitives 1.7.3 still requires k256 0.13.
     "RUSTSEC-2026-0387",
